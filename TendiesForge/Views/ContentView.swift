@@ -50,7 +50,7 @@ struct ContentView: View {
             .navigationDestination(item: $project) { project in
                 TrimEditorView(project: project)
             }
-            .onChange(of: pickerItem) { _, newItem in
+            .onChange(of: pickerItem) { newItem in
                 guard let newItem else { return }
                 Task { await loadVideo(from: newItem) }
             }
