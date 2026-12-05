@@ -30,6 +30,11 @@ workflows:
           cd build/ipa
           zip -r ../TendiesForge-unsigned.ipa Payload
 
+      - name: Wrap .ipa into .ipa.zip
+        script: |
+          cd build
+          zip TendiesForge-unsigned.ipa.zip TendiesForge-unsigned.ipa
+
     artifacts:
-      - build/TendiesForge-unsigned.ipa
+      - build/TendiesForge-unsigned.ipa.zip
       - /tmp/xcodebuild_logs/*.log
