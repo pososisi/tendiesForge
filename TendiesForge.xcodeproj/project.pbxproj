@@ -1,0 +1,255 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		000000000000000000000065 /* TendiesForgeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000064 /* TendiesForgeApp.swift */; };
+		000000000000000000000067 /* WallpaperProject.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000066 /* WallpaperProject.swift */; };
+		000000000000000000000069 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000068 /* ContentView.swift */; };
+		00000000000000000000006B /* TrimEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000006A /* TrimEditorView.swift */; };
+		00000000000000000000006D /* DualRangeSlider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000006C /* DualRangeSlider.swift */; };
+		00000000000000000000006F /* TendiesExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000006E /* TendiesExporter.swift */; };
+		000000000000000000000071 /* CAMLBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000070 /* CAMLBuilder.swift */; };
+		000000000000000000000073 /* PlistBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000072 /* PlistBuilder.swift */; };
+		000000000000000000000075 /* MiniZip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000074 /* MiniZip.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		000000000000000000000064 /* TendiesForgeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TendiesForge/TendiesForgeApp.swift"; sourceTree = "<group>"; };
+		000000000000000000000066 /* WallpaperProject.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TendiesForge/Models/WallpaperProject.swift"; sourceTree = "<group>"; };
+		000000000000000000000068 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TendiesForge/Views/ContentView.swift"; sourceTree = "<group>"; };
+		00000000000000000000006A /* TrimEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TendiesForge/Views/TrimEditorView.swift"; sourceTree = "<group>"; };
+		00000000000000000000006C /* DualRangeSlider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TendiesForge/Views/DualRangeSlider.swift"; sourceTree = "<group>"; };
+		00000000000000000000006E /* TendiesExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TendiesForge/Engine/TendiesExporter.swift"; sourceTree = "<group>"; };
+		000000000000000000000070 /* CAMLBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TendiesForge/Engine/CAMLBuilder.swift"; sourceTree = "<group>"; };
+		000000000000000000000072 /* PlistBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TendiesForge/Engine/PlistBuilder.swift"; sourceTree = "<group>"; };
+		000000000000000000000074 /* MiniZip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TendiesForge/Engine/MiniZip.swift"; sourceTree = "<group>"; };
+		000000000000000000000004 /* TendiesForge.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TendiesForge.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		00000000000000000000000D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		000000000000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000064 /* TendiesForgeApp.swift */,
+				000000000000000000000066 /* WallpaperProject.swift */,
+				000000000000000000000068 /* ContentView.swift */,
+				00000000000000000000006A /* TrimEditorView.swift */,
+				00000000000000000000006C /* DualRangeSlider.swift */,
+				00000000000000000000006E /* TendiesExporter.swift */,
+				000000000000000000000070 /* CAMLBuilder.swift */,
+				000000000000000000000072 /* PlistBuilder.swift */,
+				000000000000000000000074 /* MiniZip.swift */,
+				000000000000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		000000000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000004 /* TendiesForge.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		000000000000000000000005 /* TendiesForge */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000007 /* Build configuration list for PBXNativeTarget "TendiesForge" */;
+			buildPhases = (
+				00000000000000000000000C /* Sources */,
+				00000000000000000000000D /* Frameworks */,
+				00000000000000000000000E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TendiesForge;
+			productName = TendiesForge;
+			productReference = 000000000000000000000004 /* TendiesForge.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		000000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					000000000000000000000005 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = 000000000000000000000006 /* Build configuration list for PBXProject "TendiesForge" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 000000000000000000000002;
+			productRefGroup = 000000000000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				000000000000000000000005 /* TendiesForge */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		00000000000000000000000E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		00000000000000000000000C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000000065 /* TendiesForgeApp.swift in Sources */,
+				000000000000000000000067 /* WallpaperProject.swift in Sources */,
+				000000000000000000000069 /* ContentView.swift in Sources */,
+				00000000000000000000006B /* TrimEditorView.swift in Sources */,
+				00000000000000000000006D /* DualRangeSlider.swift in Sources */,
+				00000000000000000000006F /* TendiesExporter.swift in Sources */,
+				000000000000000000000071 /* CAMLBuilder.swift in Sources */,
+				000000000000000000000073 /* PlistBuilder.swift in Sources */,
+				000000000000000000000075 /* MiniZip.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		000000000000000000000008 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		000000000000000000000009 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		00000000000000000000000A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "\u041d\u0443\u0436\u0435\u043d \u0434\u043e\u0441\u0442\u0443\u043f, \u0447\u0442\u043e\u0431\u044b \u0432\u044b\u0431\u0440\u0430\u0442\u044c \u0432\u0438\u0434\u0435\u043e \u0434\u043b\u044f \u043e\u0431\u043e\u0435\u0432.";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tendiesforge.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		00000000000000000000000B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "\u041d\u0443\u0436\u0435\u043d \u0434\u043e\u0441\u0442\u0443\u043f, \u0447\u0442\u043e\u0431\u044b \u0432\u044b\u0431\u0440\u0430\u0442\u044c \u0432\u0438\u0434\u0435\u043e \u0434\u043b\u044f \u043e\u0431\u043e\u0435\u0432.";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tendiesforge.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		000000000000000000000006 /* Build configuration list for PBXProject "TendiesForge" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000008 /* Debug */,
+				000000000000000000000009 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000007 /* Build configuration list for PBXNativeTarget "TendiesForge" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				00000000000000000000000A /* Debug */,
+				00000000000000000000000B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 000000000000000000000001 /* Project object */;
+}
