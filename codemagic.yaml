@@ -1,6 +1,6 @@
 workflows:
   tendies-forge-ios:
-    name: TendiesForge iOS
+    name: TendiesForge iOS (unsigned)
     max_build_duration: 60
     instance_type: mac_mini_m2
     environment:
@@ -8,26 +8,28 @@ workflows:
       vars:
         APP_SCHEME: "TendiesForge"
         XCODE_PROJECT: "TendiesForge.xcodeproj"
-      # Codemagic injects the signing identity + provisioning profile from
-      # your connected Apple Developer account — set this up once under
-      # Workflow editor -> Code signing -> iOS code signing, using your
-      # developer certificate (the one mentioned in your profile).
-      ios_signing:
-        distribution_type: ad_hoc
-        bundle_identifier: com.tendiesforge.app
     scripts:
-      - name: Install dependencies
+      - name: Build unsigned .app
         script: |
-          xcode-project use-profiles
-      - name: Build
+          xcodebuild archive \
+            -project "$XCODE_PROJECT" \
+            -scheme "$APP_SCHEME" \
+            -configuration Release \
+            -archivePath build/TendiesForge.xcarchive \
+            -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            PROVISIONING_PROFILE=""
+
+      - name: Pack unsigned .ipa
         script: |
-          xcode-project build-ipa \
-            --project "$XCODE_PROJECT" \
-            --scheme "$APP_SCHEME"
+          mkdir -p build/ipa/Payload
+          cp -r build/TendiesForge.xcarchive/Products/Applications/TendiesForge.app \
+                build/ipa/Payload/
+          cd build/ipa
+          zip -r ../TendiesForge-unsigned.ipa Payload
+
     artifacts:
-      - build/ios/ipa/*.ipa
+      - build/TendiesForge-unsigned.ipa
       - /tmp/xcodebuild_logs/*.log
-    publishing:
-      email:
-        recipients:
-          - your-email@example.com
