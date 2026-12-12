@@ -8,9 +8,12 @@ workflows:
       vars:
         APP_SCHEME: "TendiesForge"
         XCODE_PROJECT: "TendiesForge.xcodeproj"
+        IPA_PATH: "build/TendiesForge-unsigned.ipa"
     scripts:
-      - name: Build unsigned .app
+      - name: Build unsigned archive
         script: |
+          set -o pipefail
+          mkdir -p build
           xcodebuild archive \
             -project "$XCODE_PROJECT" \
             -scheme "$APP_SCHEME" \
@@ -20,21 +23,23 @@ workflows:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
-            PROVISIONING_PROFILE=""
+            PROVISIONING_PROFILE="" \
+            | tee build/xcodebuild-archive.log
 
       - name: Pack unsigned .ipa
         script: |
+          set -e
+          APP_PATH="build/TendiesForge.xcarchive/Products/Applications/TendiesForge.app"
+          test -d "$APP_PATH"
+          rm -rf build/ipa
           mkdir -p build/ipa/Payload
-          cp -r build/TendiesForge.xcarchive/Products/Applications/TendiesForge.app \
-                build/ipa/Payload/
+          cp -R "$APP_PATH" build/ipa/Payload/
           cd build/ipa
-          zip -r ../TendiesForge-unsigned.ipa Payload
-
-      - name: Wrap .ipa into .ipa.zip
-        script: |
-          cd build
-          zip TendiesForge-unsigned.ipa.zip TendiesForge-unsigned.ipa
+          zip -qry "../$(basename "$IPA_PATH")" Payload
+          cd "$CM_BUILD_DIR"
+          test -f "$IPA_PATH"
+          unzip -l "$IPA_PATH" | head -20
 
     artifacts:
-      - build/TendiesForge-unsigned.ipa.zip
-      - /tmp/xcodebuild_logs/*.log
+      - build/TendiesForge-unsigned.ipa
+      - build/xcodebuild-archive.log
