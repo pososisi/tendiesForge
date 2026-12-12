@@ -8,7 +8,7 @@ workflows:
       vars:
         APP_SCHEME: "TendiesForge"
         XCODE_PROJECT: "TendiesForge.xcodeproj"
-        IPA_PATH: "build/TendiesForge-unsigned.ipa"
+        IPA_PATH: "build/TendiesForge-unsigned.ipa.zip"
     scripts:
       - name: Build unsigned archive
         script: |
@@ -41,5 +41,5 @@ workflows:
           unzip -l "$IPA_PATH" | head -20
 
     artifacts:
-      - build/TendiesForge-unsigned.ipa
+      - build/TendiesForge-unsigned.ipa.zip
       - build/xcodebuild-archive.log
