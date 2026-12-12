@@ -1,0 +1,18 @@
+name: Actions smoke test
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/actions-smoke.yml"
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Print environment
+        run: |
+          echo "GitHub Actions works"
+          uname -a
+          echo "RUNNER_OS=$RUNNER_OS"
