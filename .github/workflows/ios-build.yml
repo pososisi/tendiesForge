@@ -1,0 +1,62 @@
+name: iOS build (unsigned)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "TendiesForge/**"
+      - "TendiesForge.xcodeproj/**"
+      - ".github/workflows/ios-build.yml"
+
+jobs:
+  build:
+    name: Build unsigned .ipa
+    runs-on: macos-14
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Build unsigned archive
+        run: |
+          set -o pipefail
+          mkdir -p build
+          xcodebuild archive \
+            -project TendiesForge.xcodeproj \
+            -scheme TendiesForge \
+            -configuration Release \
+            -archivePath build/TendiesForge.xcarchive \
+            -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            PROVISIONING_PROFILE="" \
+            | tee build/xcodebuild-archive.log
+
+      - name: Pack unsigned .ipa
+        run: |
+          set -e
+          APP_PATH="build/TendiesForge.xcarchive/Products/Applications/TendiesForge.app"
+          test -d "$APP_PATH"
+          rm -rf build/ipa
+          mkdir -p build/ipa/Payload
+          cp -R "$APP_PATH" build/ipa/Payload/
+          cd build/ipa
+          zip -qry ../TendiesForge-unsigned.ipa.zip Payload
+          cd "$GITHUB_WORKSPACE"
+          test -f build/TendiesForge-unsigned.ipa.zip
+          unzip -l build/TendiesForge-unsigned.ipa.zip | head -20
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TendiesForge-unsigned
+          path: |
+            build/TendiesForge-unsigned.ipa.zip
+            build/xcodebuild-archive.log
+          if-no-files-found: error
+          retention-days: 14
